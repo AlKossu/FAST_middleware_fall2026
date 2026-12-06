@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!--
+Web HMI for monitoring the FASTLab Festo production line.
+The data is read from the backend (hmi.py) every second, see hmi.js.
+
+This file only has the layout. The boxes are empty at first and hmi.js
+fills them, using the id of each element (e.g. id="stations").
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FASTLab Festo line - Group 3 HMI</title>
+  <!-- D3 is loaded from the internet -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <!-- Simple styles: white boxes on a grey background -->
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
+    h1 { font-size: 22px; margin: 0 0 10px 0; }
+    h2 { font-size: 17px; margin: 0 0 8px 0; }
+    .box { background: white; border: 1px solid #ccc; padding: 10px;
+           margin-bottom: 15px; }
+    .row { display: flex; gap: 15px; flex-wrap: wrap; }
+    .row .box { flex: 1; min-width: 350px; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: left;
+             font-size: 14px; }
+    th { background: #eee; }
+    .ok { color: green; font-weight: bold; }
+    .error { color: red; font-weight: bold; }
+    #image { max-width: 100%; max-height: 300px; border: 1px solid #ccc; }
+    /* Order complete indicator, the class is set by hmi.js */
+    #order-state { font-size: 20px; font-weight: bold; }
+    .order-complete { background: #d4edda; border-color: green; color: green; }
+    .order-progress { background: #fff3cd; border-color: #d6b656; }
+    .order-unknown { color: #777; }
+    #reset-button { float: right; font-size: 14px; padding: 4px 12px; }
+  </style>
+</head>
+<body>
+  <h1>FASTLab Festo production line - Group 3</h1>
+
+  <!-- Order, PLC connection and conveyor status (showInfo) -->
+  <div class="box" id="info">
+    Loading...
+  </div>
+
+  <!-- Order complete indicator (showOrderState) -->
+  <div class="box order-unknown" id="order-state">
+    <span id="order-text">Order status not known yet</span>
+    <!-- Resets the order on the MES server (resetOrder in hmi.js) -->
+    <button id="reset-button" onclick="resetOrder()">Reset order</button>
+  </div>
+
+  <div class="box">
+    <!-- D3 draws the station boxes into this SVG (showStations) -->
+    <h2>Stations</h2>
+    <svg id="stations" width="960" height="150"></svg>
+  </div>
+
+  <div class="row">
+    <div class="box">
+      <!-- KPI bars, throughput rate and KPI elements (showKpis) -->
+      <h2>KPIs (ISO 22400-2)</h2>
+      <svg id="kpi-chart" width="450" height="150"></svg>
+      <p id="throughput"></p>
+      <table id="kpi-elements"></table>
+    </div>
+
+    <div class="box">
+      <!-- Camera image of the latest measured pallet (showImage) -->
+      <h2>Latest quality measurement</h2>
+      <p id="image-info">No measurement yet</p>
+      <!-- Hidden until the first image has been received -->
+      <img id="image" alt="Image from the vision system" style="display: none">
+    </div>
+  </div>
+
+  <div class="box">
+    <!-- One row per pallet 1..8 (showPallets) -->
+    <h2>Pallets</h2>
+    <table id="pallets"></table>
+  </div>
+
+  <div class="box">
+    <!-- Latest quality results, newest first (showHistory) -->
+    <h2>Latest results</h2>
+    <table id="history"></table>
+  </div>
+
+  <!-- Loaded last, so all elements above exist when it starts -->
+  <script src="hmi.js"></script>
+</body>
+</html>

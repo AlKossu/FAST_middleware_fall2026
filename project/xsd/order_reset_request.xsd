@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Order reset request sent to the course MES server -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="OrderResetRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Person" type="xs:string"/>
+        <xs:element name="GroupID" type="xs:positiveInteger"/>
+        <xs:element name="OrderID" type="xs:positiveInteger"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
